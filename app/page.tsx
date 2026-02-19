@@ -1,65 +1,111 @@
-import Image from "next/image";
+/**
+ * 홈 페이지
+ * - 히어로 섹션: 프로젝트 소개 텍스트와 CTA 버튼
+ * - 기능 카드 섹션: 사용된 기술 스택을 카드로 소개
+ * - 서버 컴포넌트로 동작합니다 (데이터 fetch나 상태 불필요).
+ */
 
-export default function Home() {
+import Link from "next/link"
+import {
+  Rocket,
+  Palette,
+  Shield,
+  Zap,
+  Code2,
+  Moon,
+} from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+
+/** 기능 카드에 표시할 데이터 */
+const features = [
+  {
+    icon: Rocket,
+    title: "Next.js 16",
+    description:
+      "App Router + Turbopack 기본 탑재. React 19 기반의 최신 프레임워크.",
+  },
+  {
+    icon: Palette,
+    title: "TailwindCSS v4",
+    description:
+      "CSS-first 설정. tailwind.config 없이 @theme 디렉티브로 커스텀.",
+  },
+  {
+    icon: Shield,
+    title: "TypeScript",
+    description:
+      "타입 안전성으로 런타임 에러를 줄이고 개발자 경험을 향상.",
+  },
+  {
+    icon: Code2,
+    title: "shadcn/ui",
+    description:
+      "Radix UI 기반의 재사용 가능한 컴포넌트. 복사해서 자유롭게 수정 가능.",
+  },
+  {
+    icon: Moon,
+    title: "다크 모드",
+    description:
+      "next-themes로 시스템/라이트/다크 테마를 자유롭게 전환.",
+  },
+  {
+    icon: Zap,
+    title: "빠른 시작",
+    description:
+      "프로젝트 구조, 레이아웃, 인증 UI, API Route까지 모두 포함.",
+  },
+]
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="container mx-auto px-4">
+      {/* ===== 히어로 섹션 ===== */}
+      <section className="flex flex-col items-center justify-center gap-6 pb-8 pt-16 text-center md:pt-24">
+        <Badge variant="secondary" className="text-sm">
+          Next.js 16 + TailwindCSS v4 + shadcn/ui
+        </Badge>
+        <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+          웹 개발을 <span className="text-primary">빠르게</span> 시작하세요
+        </h1>
+        <p className="max-w-xl text-lg text-muted-foreground">
+          최신 기술 스택이 사전 구성된 스타터킷으로 프로젝트 설정에 드는 시간을
+          절약하고, 비즈니스 로직에 집중하세요.
+        </p>
+        {/* CTA 버튼 */}
+        <div className="flex gap-4">
+          <Button asChild size="lg">
+            <Link href="/dashboard">대시보드 보기</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/about">자세히 알아보기</Link>
+          </Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+
+      {/* ===== 기능 카드 섹션 ===== */}
+      <section className="mx-auto grid max-w-5xl gap-6 pb-16 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <Card
+            key={feature.title}
+            className="transition-shadow hover:shadow-lg"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <CardHeader>
+              {/* 아이콘을 동적으로 렌더링 */}
+              <feature.icon className="mb-2 h-8 w-8 text-primary" />
+              <CardTitle>{feature.title}</CardTitle>
+              <CardDescription>{feature.description}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </section>
     </div>
-  );
+  )
 }
